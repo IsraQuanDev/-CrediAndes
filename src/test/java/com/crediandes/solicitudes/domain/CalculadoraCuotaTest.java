@@ -1,6 +1,7 @@
 package com.crediandes.solicitudes.domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.crediandes.solicitudes.domain.service.CalculadoraCuota;
 import java.math.BigDecimal;
@@ -40,5 +41,22 @@ class CalculadoraCuotaTest {
                 calculadora.calcularTopeCapacidad(
                         new BigDecimal("3000000"), new BigDecimal("1200000"));
         assertEquals(0, new BigDecimal("540000").compareTo(tope));
+    }
+
+    @Test
+    void retornaCeroCuandoExcedenteEsCeroONegativoYLanzaErrorSiPlazoInvalido() {
+        assertEquals(
+                0,
+                BigDecimal.ZERO.compareTo(
+                        calculadora.calcularTopeCapacidad(
+                                new BigDecimal("1000000"), new BigDecimal("1000000"))));
+        assertEquals(
+                0,
+                BigDecimal.ZERO.compareTo(
+                        calculadora.calcularTopeCapacidad(
+                                new BigDecimal("900000"), new BigDecimal("1000000"))));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> calculadora.calcularCuotaMensual(new BigDecimal("1000000"), 0));
     }
 }

@@ -135,8 +135,7 @@ public class SolicitudCreditoService implements RadicarSolicitudUseCase, Consult
             EstadoSolicitud estado,
             String motivo) {
         SolicitudCredito solicitud =
-                new SolicitudCredito(
-                        UUID.randomUUID(),
+                SolicitudCredito.nueva(
                         command.tipoDocumento(),
                         command.numeroDocumento(),
                         command.monto(),
@@ -145,8 +144,7 @@ public class SolicitudCreditoService implements RadicarSolicitudUseCase, Consult
                         command.egresosMensuales(),
                         cuota,
                         estado,
-                        motivo,
-                        Instant.now());
+                        motivo);
         return repositoryPort.guardar(solicitud);
     }
 }

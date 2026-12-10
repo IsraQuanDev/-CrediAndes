@@ -47,6 +47,30 @@ public class SolicitudCredito {
         this.fechaCreacion = Objects.requireNonNull(fechaCreacion, "fechaCreacion es obligatorio");
     }
 
+    public static SolicitudCredito nueva(
+            TipoDocumento tipoDocumento,
+            String numeroDocumento,
+            BigDecimal monto,
+            int plazoMeses,
+            BigDecimal ingresosMensuales,
+            BigDecimal egresosMensuales,
+            BigDecimal cuotaCalculada,
+            EstadoSolicitud estado,
+            String motivo) {
+        return new SolicitudCredito(
+                UUID.randomUUID(),
+                tipoDocumento,
+                numeroDocumento,
+                monto,
+                plazoMeses,
+                ingresosMensuales,
+                egresosMensuales,
+                cuotaCalculada,
+                estado,
+                motivo,
+                Instant.now());
+    }
+
     public UUID getId() {
         return id;
     }
