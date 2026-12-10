@@ -1,0 +1,11 @@
+title = "CrediAndes Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow placeholder env examples and test fixtures"
+paths = [
+  '''\.env\.example$''',
+  '''src/test/.*'''
+]
