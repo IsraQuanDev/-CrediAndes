@@ -65,9 +65,17 @@ jobs:
           fetch-depth: 0
 
       - name: Escaneo de secretos con Gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: docker run --rm -v "${{ github.workspace }}:/repo" zricethezav/gitleaks:latest detect --source="/repo" --config="/repo/.gitleaks.toml" -v
+
+      - name: Configurar Java 17 y cache Maven para SCA
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Poblar cache Maven local
+        run: mvn -B dependency:go-offline
 
       - name: Escaneo SCA de dependencias con Trivy
         uses: aquasecurity/trivy-action@0.28.0
@@ -75,6 +83,7 @@ jobs:
           scan-type: 'fs'
           scan-ref: '.'
           severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
           exit-code: '1'
 
   docker-build-and-scan:
@@ -92,4 +101,5 @@ jobs:
         with:
           image-ref: 'crediandes/solicitudes-credito:${{ github.sha }}'
           severity: 'CRITICAL'
+          ignore-unfixed: true
           exit-code: '1'

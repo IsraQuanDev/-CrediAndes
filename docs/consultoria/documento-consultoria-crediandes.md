@@ -129,6 +129,6 @@ Para resolver las caidas de la feria anual (trafico 6x), el servicio fue disenad
 | Resistencia organizacional a practicas DevSecOps / CI | Baja / Medio | Habilitar proteccion de `main`, capacitacion TDD/ArchUnit y acompanamiento en Fase 0-1 |
 
 **Proximos pasos inmediatos (proximos 15 dias):**
-1. Ejecutar `docker compose up -d --build` y correr `k6/load-test.js` en entorno con Docker habilitado para capturar evidencia de `p95 < 1 s`.
-2. Activar proteccion de rama `main` en GitHub y validar la primera ejecucion en verde del workflow `ci-devsecops.yml`.
-3. Rotar credenciales de Oracle en el monolito actual (DT-01 P0) y desplegar piloto controlado de Fase 1 en cuenta sandbox AWS (ECS Fargate + RDS).
+1. Activar proteccion de rama `main` en GitHub y confirmar ejecucion en verde del workflow `ci-devsecops.yml`.
+2. Rotar credenciales de Oracle en el monolito actual (DT-01 P0) e iniciar piloto controlado de Fase 1 en cuenta sandbox AWS (ECS Fargate + RDS) con destruccion posterior de recursos.
+3. Realizar prueba piloto con analistas de Riesgo sobre la bandeja de solicitudes `EN_REVISION` antes de habilitar enrutamiento productivo.
