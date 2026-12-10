@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: crediandes_solicitudes
+      POSTGRES_USER: ${DB_USER:-crediandes}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-crediandes_demo_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-crediandes} -d crediandes_solicitudes"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  buro-mock:
+    image: wiremock/wiremock:3.9.2
+    volumes:
+      - ./wiremock/mappings:/home/wiremock/mappings:ro
+    ports:
+      - "8089:8080"
+
+  app-1:
+    build:
+      context: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/crediandes_solicitudes
+      DB_USER: ${DB_USER:-crediandes}
+      DB_PASSWORD: ${DB_PASSWORD:-crediandes_demo_local}
+      BURO_BASE_URL: http://buro-mock:8080
+      LISTAS_BASE_URL: http://buro-mock:8080
+      BURO_TIMEOUT_MS: 2000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      buro-mock:
+        condition: service_started
+
+  app-2:
+    build:
+      context: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/crediandes_solicitudes
+      DB_USER: ${DB_USER:-crediandes}
+      DB_PASSWORD: ${DB_PASSWORD:-crediandes_demo_local}
+      BURO_BASE_URL: http://buro-mock:8080
+      LISTAS_BASE_URL: http://buro-mock:8080
+      BURO_TIMEOUT_MS: 2000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      buro-mock:
+        condition: service_started
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app-1
+      - app-2
+
+volumes:
+  postgres_data:

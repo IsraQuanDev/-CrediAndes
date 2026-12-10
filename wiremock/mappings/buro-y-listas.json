@@ -1,0 +1,105 @@
+{
+  "mappings": [
+    {
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/listas/verificar",
+        "queryParameters": {
+          "numeroDocumento": { "equalTo": "1001005" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportado": true }
+      }
+    },
+    {
+      "priority": 5,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/listas/verificar"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "reportado": false }
+      }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/buro/puntaje",
+        "queryParameters": {
+          "numeroDocumento": { "equalTo": "1001001" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "puntaje": 720 }
+      }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/buro/puntaje",
+        "queryParameters": {
+          "numeroDocumento": { "matches": "100100[23]" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "puntaje": 800 }
+      }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/buro/puntaje",
+        "queryParameters": {
+          "numeroDocumento": { "equalTo": "1001004" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "puntaje": 600 }
+      }
+    },
+    {
+      "priority": 1,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/buro/puntaje",
+        "queryParameters": {
+          "numeroDocumento": { "equalTo": "1001006" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "fixedDelayMilliseconds": 2500,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "puntaje": 750 }
+      }
+    },
+    {
+      "priority": 5,
+      "request": {
+        "method": "GET",
+        "urlPath": "/api/buro/puntaje"
+      },
+      "response": {
+        "status": 200,
+        "fixedDelayMilliseconds": 25,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "puntaje": 720 }
+      }
+    }
+  ]
+}
