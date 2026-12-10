@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: solicitudes-credito
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/crediandes_solicitudes}
+    username: ${DB_USER:crediandes}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+crediandes:
+  buro:
+    base-url: ${BURO_BASE_URL:http://localhost:8089}
+    connect-timeout-ms: ${BURO_CONNECT_TIMEOUT_MS:1000}
+    timeout-ms: ${BURO_TIMEOUT_MS:2000}
+    circuit-breaker:
+      failure-rate-threshold: 50
+      sliding-window-size: 10
+      wait-duration-open-ms: 10000
+  listas:
+    base-url: ${LISTAS_BASE_URL:}
+    timeout-ms: ${LISTAS_TIMEOUT_MS:1000}
+    documentos-reportados: ${LISTAS_DOCUMENTOS_REPORTADOS:999999999,1001005}
