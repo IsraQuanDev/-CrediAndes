@@ -73,7 +73,9 @@ Durante la feria anual (asumiendo pico de 6x trafico sostenido durante 15 dias d
 > [!NOTE]
 > **Optimizacion de costos:** En operacion normal, el costo base ronda **\$281.50 USD/mes** y solo sube durante los dias de feria (**~\$569.75 USD/mes**) gracias al autoescalamiento de Fargate, evitando pagar todo el ano por capacidad sobredimensionada de servidores fisicos y licencias Oracle.
 
-### Parametros para AWS Pricing Calculator
+### Enlace y Parametros de AWS Pricing Calculator
+- **Estimacion oficial publicada:** https://calculator.aws/#/estimate?id=16406b5e3383dfe4bedf4fa892fb66f6ba755db5
+
 Para reproducir o ajustar esta estimacion directamente en [AWS Pricing Calculator](https://calculator.aws/):
 1. **Region:** `US East (N. Virginia) us-east-1`.
 2. **Amazon ECS on AWS Fargate:** Operating system `Linux`, Architecture `x86` o `ARM64` (`-20%` adicional con Graviton), `Number of tasks = 2` (Normal) / `8` (Feria), `0.5 vCPU`, `1 GB Memory`, `20 GB Ephemeral Storage`.

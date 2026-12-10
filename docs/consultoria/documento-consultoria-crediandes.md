@@ -112,6 +112,7 @@ Para resolver las caidas de la feria anual (trafico 6x), el servicio fue disenad
   - *Retain (temporal) -> Refactor:* Cobranza en fase final.
   - *Retire:* Servidores fisicos propios y licencias Oracle al cierre de Fase 4.
 - **Costos mensuales estimados (`us-east-1`):** **~\$281,50 USD/mes** en operacion normal vs **~\$569,75 USD/mes** en mes de feria 6x.
+- **Enlace AWS Pricing Calculator (R11):** https://calculator.aws/#/estimate?id=16406b5e3383dfe4bedf4fa892fb66f6ba755db5
 - **Hoja de ruta Strangler Fig:** Fase 0 (Cimientos/Secretos, sem 1-2) -> Fase 1 (Radicacion actual, sem 3-6) -> Fase 2 (Politicas dinamicas + Desembolso, meses 2-4) -> Fase 3 (Cartera + CDC Oracle, meses 5-7) -> Fase 4 (Cobranza + Apagado monolito, meses 8-10), cada una con criterios de salida medibles.
 
 ---
