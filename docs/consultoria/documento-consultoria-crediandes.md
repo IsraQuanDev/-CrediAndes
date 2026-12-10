@@ -98,7 +98,9 @@ El nucleo de negocio se construyo siguiendo **TDD estricto (Rojo -> Verde -> Ref
 Para resolver las caidas de la feria anual (trafico 6x), el servicio fue disenado 100 % sin estado en memoria (`docker-compose.yml` + `nginx/nginx.conf`):
 - 2 replicas (`app-1`, `app-2`) detras de NGINX (Round-Robin sin *sticky sessions*) compartiendo PostgreSQL 16 y un simulador WireMock (`buro-mock`) configurado con los casos A-F.
 - Script **`k6/load-test.js`** con escenario de 25 a **50 usuarios virtuales concurrentes** ejecutando `POST /api/solicitudes` + `GET /api/solicitudes/{id}` y umbrales bloqueantes `p(95) < 1000 ms` y tasa de error `< 1 %`.
-- *Estado de verificacion:* los artefactos de Compose, NGINX y k6 estan listos para ejecucion con `docker compose up -d --build`; no se ejecuto el escenario k6 en esta estacion local por encontrarse detenido el daemon de Docker Desktop y no estar instalado el CLI local de k6 (ver [guia-y-metricas-k6.md](../escalabilidad/guia-y-metricas-k6.md)).
+- **Resultados medidos en ejecucion real sobre Docker Compose (2 replicas + NGINX + PostgreSQL):**
+  - `5.102` peticiones (`102,10 req/s`) en `2.551` iteraciones con **0,00 % de errores** (`10.204/10.204` checks en verde).
+  - **Latencia `p(95)` = `468,63 ms`** (promedio `198,19 ms`, mediana `97,81 ms`), cumpliendo con amplio margen el requisito `< 1.000 ms` ([guia-y-metricas-k6.md](../escalabilidad/guia-y-metricas-k6.md)).
 
 ---
 

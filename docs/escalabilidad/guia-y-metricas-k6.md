@@ -21,7 +21,7 @@ docker compose up -d --build
 curl -i http://localhost:8080/actuator/health
 
 # 3. Ejecutar prueba de carga k6 (50 usuarios virtuales, umbral p95 < 1000 ms)
-docker run --rm --network host -v "${PWD}/k6:/scripts" grafana/k6 run /scripts/load-test.js
+docker run --rm --network softwarearchitecturecloud_default -e BASE_URL=http://nginx -v "${PWD}/k6:/scripts" grafana/k6 run /scripts/load-test.js
 ```
 
 ### Criterios de Aceptacion de Carga (R10)
@@ -30,5 +30,10 @@ Definidos directamente como `thresholds` bloqueantes en [`k6/load-test.js`](../.
 - `http_req_failed`: `rate < 0.01` (menos del 1% de errores).
 - Escenario de carga: rampa a 25 VUs (10 s) -> sostenido a **50 VUs** (30 s) -> rampa descendente (10 s), ejecutando `POST /api/solicitudes` + `GET /api/solicitudes/{id}` en cada iteracion.
 
-> [!IMPORTANT]
-> **Nota de verificacion local:** El script `k6/load-test.js`, el `docker-compose.yml` y el balanceador `nginx/nginx.conf` fueron creados y revisados en este repositorio; su ejecucion en vivo requiere tener iniciado el daemon de Docker Desktop y/o el binario `k6` en el entorno de ejecucion.
+### Resultados Reales Observados (2 Replicas + NGINX + PostgreSQL 16)
+Ejecutado el 2026-12-10 contra `docker-compose.yml` (`app-1`, `app-2`, `nginx`, `postgres`, `buro-mock`):
+- **Total de peticiones (`http_reqs`):** `5.102` peticiones (`102,10 req/s`) en `2.551` iteraciones (`50` VUs max).
+- **Aserciones (`checks`):** `10.204 / 10.204` aprobadas (**100,00 %**).
+- **Tasa de error (`http_req_failed`):** **0,00 %** (`0 / 5.102`).
+- **Latencia promedio:** `198,19 ms` · **Mediana:** `97,81 ms` · **p90:** `337,32 ms`.
+- **Percentil 95 (`p95`):** **`468,63 ms`** (cumple holgadamente `< 1.000 ms`).

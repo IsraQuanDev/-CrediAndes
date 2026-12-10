@@ -36,6 +36,7 @@ mvn org.pitest:pitest-maven:mutationCoverage
 - **Pruebas de integracion (`failsafe`):** 12 pruebas ejecutadas, 0 fallos (`SolicitudControllerIT`, `ConsultaBuroHttpAdapterIT`, `ConsultaListasSarlaftAdapterIT`, `SolicitudPersistenceAdapterIT`).
 - **Cobertura JaCoCo (`domain` y `application`):** 100 % de lineas cubiertas (98/98; check >= 80 % en verde).
 - **Mutacion PITest (`domain` y `application`):** 91 % de puntaje de mutacion (48/53 mutantes eliminados; umbral >= 70 % en verde).
+- **Prueba de carga `k6` (2 replicas + NGINX + PostgreSQL):** `5.102` peticiones (`102,10 req/s`), **0,00 % errores**, **`p(95) = 468,63 ms`** (< `1.000 ms`).
 
 ---
 
@@ -71,7 +72,7 @@ curl -s -X POST http://localhost:8080/api/solicitudes \
 
 - **Prueba de carga k6 (50 VUs, p95 < 1 s):**
 ```bash
-docker run --rm --network host -v "${PWD}/k6:/scripts" grafana/k6 run /scripts/load-test.js
+docker run --rm --network softwarearchitecturecloud_default -e BASE_URL=http://nginx -v "${PWD}/k6:/scripts" grafana/k6 run /scripts/load-test.js
 ```
 
 ---
@@ -86,7 +87,7 @@ docker run --rm --network host -v "${PWD}/k6:/scripts" grafana/k6 run /scripts/l
 - [ADR-0003: Persistencia Dedicada y Desacople de Oracle](docs/adr/0003-estrategia-persistencia-y-desacoplamiento-oracle.md)
 - [ADR-0004: Estrategia Strangler Fig](docs/adr/0004-estrategia-migracion-strangler-fig.md)
 - [Modelo de Amenazas STRIDE](docs/seguridad/modelo-amenazas-stride.md)
-- [Arquitectura Objetivo AWS, 7R y Costos](docs/nube/arquitectura-aws-y-costos.md)
+- [Arquitectura Objetivo AWS, 7R y Costos](docs/nube/arquitectura-aws-y-costos.md) · [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=16406b5e3383dfe4bedf4fa892fb66f6ba755db5)
 - [Guia de Escalabilidad y k6](docs/escalabilidad/guia-y-metricas-k6.md)
 - [Reglas de Proteccion de Rama `main`](docs/devsecops/proteccion-main.md)
 
@@ -100,5 +101,5 @@ En cumplimiento del requisito **R12**, declaramos de forma transparente el uso d
 2. **Revision critica y validacion humana/automatizada:**
    - Se verifico matematicamente de forma independiente la formula de cuota fija al `2,1 %` mes vencido contra los 7 casos de aceptacion (A-G).
    - Se ajustaron decisiones criticas detectadas durante la revision: eliminacion de cualquier valor por defecto de contrasena en `application.yml`, resolucion de colisiones de importacion en pruebas con WireMock, uso estricto de `BigDecimal` sin redondeo prematuro en capacidad de pago y separacion explicita entre errores de forma (`400`) y reglas de dominio (`422`).
-   - Todo el codigo fue compilado y verificado localmente mediante **ArchUnit**, **JUnit 5** (`mvn verify`), **JaCoCo** (100 % lineas en dominio/aplicacion) y **PITest** (91 % mutacion), sin aceptar codigo no probado ni delegar decisiones arquitectonicas sin analisis de trade-offs reales.
-3. **Limites identificados:** La IA no sustituye la ejecucion de infraestructura ni la auditoria en vivo; en particular, las pruebas de contenedores Docker/k6 y el despliegue sandbox en AWS requieren ejecucion en un entorno con Docker daemon activo y credenciales AWS autorizadas.
+   - Todo el codigo fue compilado y verificado localmente mediante **ArchUnit**, **JUnit 5** (`mvn verify`), **JaCoCo** (100 % lineas en dominio/aplicacion), **PITest** (91 % mutacion) y prueba de carga **k6** en Docker Compose (`p95 = 468,63 ms`, 0 % errores), sin aceptar codigo no probado ni delegar decisiones arquitectonicas sin analisis de trade-offs reales.
+3. **Limites identificados:** La IA no sustituye la ejecucion en entorno cloud real ni la auditoria humana; el despliegue sandbox en AWS y la revision de seguridad organizacional requieren ejecucion con credenciales AWS autorizadas.
