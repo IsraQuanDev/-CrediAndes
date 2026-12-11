@@ -78,7 +78,7 @@ jobs:
         run: mvn -B dependency:go-offline
 
       - name: Escaneo SCA de dependencias con Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -97,7 +97,7 @@ jobs:
         run: docker build -t crediandes/solicitudes-credito:${{ github.sha }} .
 
       - name: Escanear imagen Docker con Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'crediandes/solicitudes-credito:${{ github.sha }}'
           severity: 'CRITICAL'
